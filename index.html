@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio de Kevin Santiago Flórez Fuentes — Estudiante de Ingeniería Física (9.º semestre) en la Universidad Nacional de Colombia, Sede Manizales. Física Médica, Instrumentación Nuclear e Ingeniería de Materiales." />
+  <title>Kevin Santiago Flórez Fuentes | Ingeniería Física</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --bg-elevated: #0b1120;
+      --bg-card: rgba(13, 20, 36, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.36);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #2dd4bf;
+      --accent-glow: rgba(56, 189, 248, 0.18);
+      --grid-line: rgba(148, 163, 184, 0.045);
+      --success: #34d399;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --max-w: 1140px;
+      --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-3: #0d9488;
+      --accent-glow: rgba(2, 132, 199, 0.12);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --success: #059669;
+      --shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.16);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Barra de progreso de lectura */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Fondo científico con grilla de coordenadas y halos */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, black 35%, transparent 100%);
+    }
+
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(750px circle at 12% 8%, var(--accent-glow), transparent 60%),
+        radial-gradient(620px circle at 88% 18%, rgba(129, 140, 248, 0.14), transparent 55%),
+        radial-gradient(650px circle at 50% 85%, rgba(45, 212, 191, 0.08), transparent 60%);
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Hero Split Layout */
+    .hero {
+      padding: clamp(3.5rem, 8vw, 6.2rem) 0 clamp(3rem, 6vw, 4.5rem);
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: clamp(2rem, 4vw, 3.2rem);
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero h1 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s ease infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.55vw, 1.13rem);
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 1.9rem;
+    }
+
+    .hero-lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.16s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 12px 30px -12px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.85);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quick-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      transition: border-color 0.2s ease;
+    }
+
+    .copy-pill:hover {
+      border-color: var(--accent);
+    }
+
+    /* Tarjeta Interactiva de Física en el Hero */
+    .hero-panel {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at 80% 10%, var(--accent-glow), transparent 60%);
+      pointer-events: none;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .panel-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .panel-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    .atom-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 195px;
+      margin-bottom: 1.15rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-elevated) 75%, transparent);
+      overflow: hidden;
+    }
+
+    .atom-svg {
+      width: 170px;
+      height: 170px;
+    }
+
+    .orbit {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.2;
+      stroke-opacity: 0.48;
+      transform-origin: center;
+    }
+
+    .orbit-1 { animation: spinSlow 14s linear infinite; }
+    .orbit-2 { stroke: var(--accent-2); animation: spinSlowRev 18s linear infinite; }
+    .orbit-3 { stroke: var(--accent-3); animation: spinSlow 22s linear infinite; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinSlowRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .focus-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .focus-tab {
+      padding: 0.5rem 0.55rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .focus-tab.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-glow);
+    }
+
+    .focus-detail {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 0.95rem 1rem;
+      min-height: 98px;
+    }
+
+    .focus-detail-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .focus-detail p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Secciones */
+    section {
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    /* Tarjetas con spotlight reactivo al mouse */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        var(--accent-glow),
+        transparent 65%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Bento Sobre mí */
+    .bento-about {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.35rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .about-text p + p {
+      margin-top: 1rem;
+    }
+
+    .about-text strong {
+      color: var(--text);
+    }
+
+    .highlight-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.35rem;
+    }
+
+    .chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--accent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-card {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .stat-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Áreas académicas */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .pillar-featured {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border-color: var(--border-strong);
+      background:
+        linear-gradient(120deg, var(--accent-glow), transparent 55%),
+        var(--bg-card);
+    }
+
+    .pillar-featured-body {
+      flex: 1 1 460px;
+    }
+
+    .pillar-featured-body p {
+      margin-bottom: 0.9rem;
+    }
+
+    .competency-banner {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .comp-mini {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .comp-mini-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .comp-mini strong {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.98rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .comp-mini span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-glow);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+    }
+
+    .pillar-card h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    /* Filtros y Proyectos */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-glow);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      gap: 0.5rem;
+    }
+
+    .project-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 0.26rem 0.62rem;
+      border-radius: 6px;
+    }
+
+    .project-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .project-card h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.8rem;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Trayectoria */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .timeline-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      padding: 0.32rem 0.65rem;
+      border-radius: 8px;
+      background: var(--accent-glow);
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .timeline-content h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-place {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 0.55rem;
+    }
+
+    .timeline-content p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Contacto */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-methods {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.9rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .contact-link span:last-child {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .form-feedback {
+      font-size: 0.88rem;
+      color: var(--success);
+      min-height: 1.2em;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Animaciones de aparición */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .orbit, .status-pulse, .gradient-text { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      #particleCanvas { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .bento-about,
+      .pillars-grid,
+      .competency-banner,
+      .projects-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true">KF</span>
+        <span>Kevin Flórez</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#sobre-mi">Perfil</a></li>
+          <li><a href="#habilidades">Áreas</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#experiencia">Trayectoria</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero container">
+      <div>
+        <div class="status-pill">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>INGENIERÍA FÍSICA · 9.º SEMESTRE · UNAL MANIZALES</span>
+        </div>
+
+        <h1>
+          Kevin Santiago <span class="gradient-text">Flórez Fuentes</span>
+        </h1>
+
+        <p class="hero-lead">
+          Estudiante de noveno semestre de <strong>Ingeniería Física</strong> en la
+          <strong>Universidad Nacional de Colombia (Sede Manizales)</strong>. Apasionado por la
+          <strong>Física Médica</strong>, la <strong>Instrumentación Nuclear</strong> y las
+          <strong>radiaciones ionizantes</strong>, con formación en <strong>biofísica, biología celular
+          y molecular</strong> e <strong>ingeniería y síntesis de materiales</strong>.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#proyectos" class="btn btn-primary">Explorar portafolio</a>
+          <a href="#contacto" class="btn btn-secondary">Contactar</a>
+        </div>
+
+        <div class="quick-contact">
+          <button type="button" class="copy-pill" data-email="kflorezf@unal.edu.co" title="Copiar correo institucional">
+            <span class="copy-label">kflorezf@unal.edu.co</span>
+            <span aria-hidden="true">⧉</span>
+          </button>
+          <button type="button" class="copy-pill" data-email="kevin7florez@gmail.com" title="Copiar correo personal">
+            <span class="copy-label">kevin7florez@gmail.com</span>
+            <span aria-hidden="true">⧉</span>
+          </button>
+          <a href="https://www.linkedin.com/in/Kevinflorez7" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Kevinflorez7" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- Panel interactivo científico -->
+      <aside class="hero-panel" aria-label="Explorador de líneas de interés">
+        <div class="panel-header">
+          <div class="panel-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>PERFIL_CIENTÍFICO // UNAL</span>
+        </div>
+
+        <div class="atom-stage" aria-hidden="true">
+          <svg class="atom-svg" viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="1" />
+                <stop offset="65%" stop-color="#818cf8" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="32" fill="url(#coreGlow)" />
+            <circle cx="100" cy="100" r="8" fill="#38bdf8" />
+            <ellipse class="orbit orbit-1" cx="100" cy="100" rx="78" ry="28" transform="rotate(24 100 100)" />
+            <ellipse class="orbit orbit-2" cx="100" cy="100" rx="78" ry="28" transform="rotate(-36 100 100)" />
+            <ellipse class="orbit orbit-3" cx="100" cy="100" rx="78" ry="28" transform="rotate(90 100 100)" />
+          </svg>
+        </div>
+
+        <div class="focus-tabs" role="tablist" aria-label="Líneas de enfoque">
+          <button class="focus-tab active" type="button" role="tab" aria-selected="true" data-focus="medica">
+            Física Médica
+          </button>
+          <button class="focus-tab" type="button" role="tab" aria-selected="false" data-focus="nuclear">
+            Nuclear
+          </button>
+          <button class="focus-tab" type="button" role="tab" aria-selected="false" data-focus="biofisica">
+            Biofísica y Biología
+          </button>
+          <button class="focus-tab" type="button" role="tab" aria-selected="false" data-focus="materiales">
+            Materiales
+          </button>
+        </div>
+
+        <div class="focus-detail" id="focusDetail" aria-live="polite">
+          <div class="focus-detail-title" id="focusTitle">01 // FÍSICA MÉDICA &amp; RADIOPROTECCIÓN</div>
+          <p id="focusDesc">
+            Interés principal en aplicaciones médicas de la física: radiaciones ionizantes,
+            protección radiológica y seguridad en entornos clínicos y experimentales.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="container reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">01 / Perfil</span>
+          <h2 class="section-title">Ciencia aplicada con propósito</h2>
+        </div>
+      </div>
+
+      <div class="bento-about">
+        <div class="card about-text">
+          <p>
+            Soy <strong>Kevin Santiago Flórez Fuentes</strong>, bachiller de la
+            <strong>Institución Educativa Municipal Santiago Pérez</strong> (Zipaquirá) y actual
+            estudiante de 9.º semestre de <strong>Ingeniería Física</strong> en la
+            <strong>Universidad Nacional de Colombia, Sede Manizales</strong>.
+          </p>
+          <p>
+            Mi vocación está orientada hacia la <strong>Física Médica</strong>, ruta en la que he cursado
+            materias como <em>Protección Radiológica</em> y <em>Radiaciones Ionizantes</em>, participado
+            en diversos <strong>webinars de Física Médica</strong>, y continuaré fortaleciéndola con
+            <em>Instrumentación Nuclear</em>. También he recorrido la línea de <strong>biología celular,
+            biología molecular y biofísica</strong>, desarrollando conocimientos en <strong>edición genética</strong>
+            y competencias afines. Además, cuento con formación en <strong>ingeniería y síntesis de
+            materiales</strong>, capacitación en <strong>Ofimática y manejo de las TIC</strong>, y
+            certificaciones en <strong>STEM 4.0 (Robótica, Inteligencia Artificial y Fabricación Digital)</strong>
+            y en <strong>Ensamble y Manejo de Drones</strong>.
+          </p>
+          <p>
+            He participado en distintos <strong>congresos de Física, Biología y Ciencias de la Computación</strong>,
+            convencido de que el enfoque interdisciplinario es clave para analizar problemas reales y
+            seleccionar las herramientas científicas y tecnológicas más adecuadas para resolverlos.
+          </p>
+
+          <div class="highlight-strip">
+            <span class="chip">Física Médica</span>
+            <span class="chip">Protección Radiológica</span>
+            <span class="chip">Radiaciones Ionizantes</span>
+            <span class="chip">Instrumentación Nuclear</span>
+            <span class="chip">Biofísica</span>
+            <span class="chip">Biología Celular y Molecular</span>
+            <span class="chip">Edición Genética</span>
+            <span class="chip">Síntesis de Materiales</span>
+            <span class="chip">STEM 4.0 · Robótica e IA</span>
+            <span class="chip">Fabricación Digital</span>
+            <span class="chip">Ensamble y Manejo de Drones</span>
+            <span class="chip">Congresos Científicos</span>
+            <span class="chip">Ofimática y TIC</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-num">9.º</span>
+            <span class="stat-label">Semestre activo en Ingeniería Física (UNAL)</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-num">STEM 4.0</span>
+            <span class="stat-label">Robótica, IA, Fabricación Digital y Drones</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-num">Física Médica</span>
+            <span class="stat-label">Radioprotección e Instrumentación Nuclear</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-num">Materiales</span>
+            <span class="stat-label">Ingeniería, síntesis y competencias TIC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Áreas de formación y Competencias -->
+    <section id="habilidades" class="container reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">02 / Competencias y Plan Curricular</span>
+          <h2 class="section-title">Competencias en Ingeniería Física y Áreas Afines</h2>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="card pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"></path>
+            </svg>
+          </div>
+          <h3>Física Médica e Instrumentación Nuclear</h3>
+          <p>
+            Comprensión de la interacción de las radiaciones ionizantes con la materia, normas y criterios
+            de protección radiológica, actualización mediante webinars y próxima formación en sistemas de
+            detección e instrumentación nuclear.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Física Médica</span>
+            <span class="tag">Protección Radiológica</span>
+            <span class="tag">Radiaciones Ionizantes</span>
+            <span class="tag">Instrumentación Nuclear</span>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h3>Materiales, Estado Sólido y Síntesis</h3>
+          <p>
+            Estudio de la física de materiales y estado sólido (metales, semiconductores y materiales
+            funcionales), evaluando propiedades ópticas, magnéticas y estructurales junto con procesos
+            de ingeniería y síntesis.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Ingeniería de Materiales</span>
+            <span class="tag">Síntesis de Materiales</span>
+            <span class="tag">Estado Sólido</span>
+            <span class="tag">Física de Materiales</span>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+          </div>
+          <h3>Modelado Matemático y Física Moderna</h3>
+          <p>
+            Traducción de fenómenos físicos a modelos matemáticos y computacionales mediante cálculo
+            vectorial, ecuaciones diferenciales, matemáticas especiales, probabilidad, estadística y
+            mecánica cuántica.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Mecánica Cuántica</span>
+            <span class="tag">Ecuaciones Diferenciales</span>
+            <span class="tag">Matemáticas Especiales</span>
+            <span class="tag">Probabilidad y Estadística</span>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h3l2.5-6 4 12 3-7 2 1h5.5"></path>
+            </svg>
+          </div>
+          <h3>Electromagnetismo, Óptica e Instrumentación</h3>
+          <p>
+            Fundamentos de electrodinámica, circuitos y dispositivos electromagnéticos, ondas y óptica,
+            orientados al desarrollo y manejo de instrumentación para adquisición y análisis de señales.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Electromagnetismo</span>
+            <span class="tag">Óptica y Ondas</span>
+            <span class="tag">Instrumentación Electrónica</span>
+            <span class="tag">Análisis de Señales</span>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M12 22V12"></path>
+              <path d="M5 9.5v6.5c0 1.5 3.1 3 7 3s7-1.5 7-3V9.5"></path>
+            </svg>
+          </div>
+          <h3>Metrología, Robótica, Drones y Fabricación Digital</h3>
+          <p>
+            Diseño experimental, metrología y validación de datos científicos, complementado con
+            formación certificada en robótica, fabricación digital, calibración, ensamble y manejo de
+            drones.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Diseño Experimental</span>
+            <span class="tag">Metrología</span>
+            <span class="tag">Robótica</span>
+            <span class="tag">Fabricación Digital</span>
+            <span class="tag">Ensamble y Manejo de Drones</span>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>Computación, IA, Química y TIC</h3>
+          <p>
+            Fundamentos de programación, química y bioquímica del núcleo de ingeniería física,
+            junto con formación en inteligencia artificial (STEM 4.0), ofimática y manejo de las TIC.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Química y Bioquímica</span>
+            <span class="tag">Inteligencia Artificial</span>
+            <span class="tag">Programación Básica</span>
+            <span class="tag">Ofimática y TIC</span>
+          </div>
+        </article>
+
+        <article class="card pillar-card pillar-featured">
+          <div class="pillar-featured-body">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6"></path>
+                <path d="M10 3v5.172a2 2 0 0 1-.586 1.414l-4.828 4.828A2 2 0 0 0 4 15.828V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.172a2 2 0 0 0-.586-1.414l-4.828-4.828A2 2 0 0 1 14 8.172V3"></path>
+              </svg>
+            </div>
+            <h3>Biología Celular, Molecular, Biofísica y Edición Genética</h3>
+            <p>
+              Formación en toda la línea biológica orientada a la física y las ciencias de la vida —
+              abarcando <strong>Biología Celular</strong>, <strong>Biología Molecular</strong> y
+              <strong>Biofísica</strong>— con desarrollo de conocimientos en <strong>edición genética</strong>
+              y competencias afines, puente directo hacia la radiobiología y la física médica.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Biología Celular</span>
+              <span class="tag">Biología Molecular</span>
+              <span class="tag">Biofísica</span>
+              <span class="tag">Edición Genética</span>
+              <span class="tag">Ciencias de la Vida</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="competency-banner">
+        <div class="card comp-mini">
+          <span class="comp-mini-label">Puente Ciencia-Industria</span>
+          <strong>Innovación Tecnológica</strong>
+          <span>Integración de física moderna en soluciones biomédicas, materiales e ingeniería.</span>
+        </div>
+        <div class="card comp-mini">
+          <span class="comp-mini-label">Rigor Metodológico</span>
+          <strong>Análisis y Metrología</strong>
+          <span>Diseño experimental, medición precisa y validación cuantitativa de resultados.</span>
+        </div>
+        <div class="card comp-mini">
+          <span class="comp-mini-label">Sector Salud</span>
+          <strong>Enfoque Biomédico</strong>
+          <span>Orientación hacia física médica, radioprotección e instrumentación nuclear.</span>
+        </div>
+        <div class="card comp-mini">
+          <span class="comp-mini-label">Interdisciplinariedad</span>
+          <strong>Física + Biología + Computación</strong>
+          <span>Criterio multidisciplinario para elegir y aplicar la herramienta adecuada en cada problema.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="container reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">03 / Portafolio científico</span>
+          <h2 class="section-title">Proyectos y Trabajos</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos por área">
+          <button class="filter-btn active" type="button" data-filter="all">Todos</button>
+          <button class="filter-btn" type="button" data-filter="medica">Física Médica</button>
+          <button class="filter-btn" type="button" data-filter="nuclear">Nuclear</button>
+          <button class="filter-btn" type="button" data-filter="materiales">Materiales</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card" data-category="medica">
+          <div>
+            <div class="project-top">
+              <span class="project-badge">Física Médica</span>
+              <span class="project-status">Espacio editable</span>
+            </div>
+            <h3>Proyecto en Radiaciones y Radioprotección</h3>
+            <p>
+              Espacio reservado para destacar un informe técnico, análisis de blindaje, dosimetría o
+              trabajo de curso realizado en Protección Radiológica / Radiaciones Ionizantes.
+            </p>
+          </div>
+          <div>
+            <div class="tag-list">
+              <span class="tag">Protección Radiológica</span>
+              <span class="tag">Radiaciones Ionizantes</span>
+            </div>
+            <div class="project-links">
+              <a href="#contacto">Consultar detalles →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="nuclear">
+          <div>
+            <div class="project-top">
+              <span class="project-badge">Nuclear</span>
+              <span class="project-status">En ruta</span>
+            </div>
+            <h3>Instrumentación Nuclear y Detección</h3>
+            <p>
+              Espacio preparado para documentar prácticas, montaje de detectores, adquisición de
+              espectros o análisis de señales en Instrumentación Nuclear.
+            </p>
+          </div>
+          <div>
+            <div class="tag-list">
+              <span class="tag">Instrumentación Nuclear</span>
+              <span class="tag">Análisis de Señales</span>
+            </div>
+            <div class="project-links">
+              <a href="#contacto">Consultar detalles →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="materiales">
+          <div>
+            <div class="project-top">
+              <span class="project-badge">Materiales</span>
+              <span class="project-status">Espacio editable</span>
+            </div>
+            <h3>Síntesis e Ingeniería de Materiales</h3>
+            <p>
+              Espacio reservado para presentar síntesis experimentales, prácticas de laboratorio o
+              estudios de propiedades desarrollados en el área de materiales.
+            </p>
+          </div>
+          <div>
+            <div class="tag-list">
+              <span class="tag">Ingeniería de Materiales</span>
+              <span class="tag">Síntesis</span>
+            </div>
+            <div class="project-links">
+              <a href="#contacto">Consultar detalles →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Trayectoria -->
+    <section id="experiencia" class="container reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">04 / Trayectoria</span>
+          <h2 class="section-title">Formación Académica y Certificaciones</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="card timeline-item">
+          <span class="timeline-date">9.º Semestre · En curso</span>
+          <div class="timeline-content">
+            <h3>Pregrado en Ingeniería Física</h3>
+            <div class="timeline-place">Universidad Nacional de Colombia · Sede Manizales (Facultad de Ciencias Exactas y Naturales)</div>
+            <p>
+              Programa de 10 semestres (170 créditos) que integra ciencias exactas e ingeniería:
+              componente de fundamentación (cálculo multivariable, ecuaciones diferenciales, álgebra lineal,
+              física general, química y programación) y componente disciplinar (mecánica cuántica,
+              electrodinámica, estado sólido, óptica e instrumentación), con ruta de profundización en
+              Física Médica (Protección Radiológica, Radiaciones Ionizantes e Instrumentación Nuclear),
+              línea biológica y biofísica (Biología Celular, Molecular, Biofísica y Edición Genética) y
+              enfoque en ingeniería y síntesis de materiales.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Protección Radiológica</span>
+              <span class="tag">Radiaciones Ionizantes</span>
+              <span class="tag">Instrumentación Nuclear</span>
+              <span class="tag">Biofísica, Celular y Molecular</span>
+              <span class="tag">Edición Genética</span>
+              <span class="tag">Estado Sólido y Materiales</span>
+              <span class="tag">Mecánica Cuántica</span>
+              <span class="tag">Electromagnetismo y Óptica</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="timeline-date">Certificado · Reciente</span>
+          <div class="timeline-content">
+            <h3>STEM 4.0: Robótica, Inteligencia Artificial y Fabricación Digital</h3>
+            <div class="timeline-place">Certificación en tecnologías emergentes e industria 4.0</div>
+            <p>
+              Certificado enfocado en competencias STEM 4.0, integrando fundamentos y aplicaciones de
+              robótica, inteligencia artificial y fabricación digital.
+            </p>
+            <div class="tag-list">
+              <span class="tag">STEM 4.0</span>
+              <span class="tag">Robótica</span>
+              <span class="tag">Inteligencia Artificial</span>
+              <span class="tag">Fabricación Digital</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="timeline-date">Eventos Académicos</span>
+          <div class="timeline-content">
+            <h3>Participación en Congresos Científicos</h3>
+            <div class="timeline-place">Física · Biología · Ciencias de la Computación</div>
+            <p>
+              Asistencia y participación en diversos congresos multidisciplinarios, integrando
+              perspectivas de la física, las ciencias biológicas y la computación para abordar la
+              resolución de problemas con rigor y dar un uso adecuado a cada herramienta tecnológica.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Congresos de Física</span>
+              <span class="tag">Biología</span>
+              <span class="tag">Ciencias de la Computación</span>
+              <span class="tag">Enfoque Interdisciplinario</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="timeline-date">Actualización Continua</span>
+          <div class="timeline-content">
+            <h3>Webinars Especializados en Física Médica</h3>
+            <div class="timeline-place">Formación extracurricular y actualización científica</div>
+            <p>
+              Participación en múltiples webinars enfocados en Física Médica, ampliando el panorama sobre
+              aplicaciones clínicas, radiaciones ionizantes, dosimetría y retos actuales del sector.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Física Médica</span>
+              <span class="tag">Webinars</span>
+              <span class="tag">Actualización Científica</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="timeline-date">Certificado Técnico</span>
+          <div class="timeline-content">
+            <h3>Certificado en Ensamble y Manejo de Drones</h3>
+            <div class="timeline-place">Hardware, integración y operación aérea</div>
+            <p>
+              Certificación práctica en el armado, integración de componentes, calibración y operación de
+              drones, combinando destreza técnica e ingeniería aplicada.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Certificado</span>
+              <span class="tag">Ensamble de Drones</span>
+              <span class="tag">Manejo de Drones</span>
+              <span class="tag">Hardware</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="timeline-date">Formación Complementaria</span>
+          <div class="timeline-content">
+            <h3>Curso en Ofimática y Manejo de las TIC</h3>
+            <div class="timeline-place">Competencias digitales y productividad</div>
+            <p>
+              Capacitación orientada al dominio de herramientas ofimáticas, gestión documental,
+              hojas de cálculo, presentaciones y uso efectivo de Tecnologías de la Información y la Comunicación.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Ofimática</span>
+              <span class="tag">Manejo de las TIC</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="timeline-date">Bachillerato</span>
+          <div class="timeline-content">
+            <h3>Educación Media / Bachillerato</h3>
+            <div class="timeline-place">Institución Educativa Municipal Santiago Pérez · Zipaquirá</div>
+            <p>
+              Culminación de estudios de bachillerato en institución educativa pública del municipio
+              de Zipaquirá, Cundinamarca.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Zipaquirá</span>
+              <span class="tag">Colegio Público</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="container reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">05 / Contacto</span>
+          <h2 class="section-title">Conectemos</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-info">
+          <p>
+            ¿Te interesa colaborar en proyectos de investigación, semilleros, prácticas académicas o
+            iniciativas en física médica, instrumentación nuclear o materiales? Escríbeme directamente.
+          </p>
+          <div class="contact-methods">
+            <a class="contact-link" href="mailto:kflorezf@unal.edu.co">
+              <span>Correo institucional (UNAL)</span>
+              <span>kflorezf@unal.edu.co</span>
+            </a>
+            <a class="contact-link" href="mailto:kevin7florez@gmail.com">
+              <span>Correo personal</span>
+              <span>kevin7florez@gmail.com</span>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/Kevinflorez7" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span>/in/Kevinflorez7 ↗</span>
+            </a>
+            <a class="contact-link" href="https://github.com/Kevinflorez7" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span>@Kevinflorez7 ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="card contact-form" id="contactForm">
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" placeholder="Tu nombre o institución" required />
+          </div>
+          <div class="field">
+            <label for="email">Correo</label>
+            <input id="email" name="email" type="email" placeholder="nombre@ejemplo.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" placeholder="Cuéntame sobre el proyecto, práctica o colaboración..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar por correo</button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Kevin Santiago Flórez Fuentes · Ingeniería Física — UNAL Sede Manizales.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Barra de progreso al hacer scroll
+    const scrollProgress = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      scrollProgress.style.width = `${percent}%`;
+    }, { passive: true });
+
+    // Cambio de tema claro / oscuro
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Menú móvil
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Copiar correo al portapapeles
+    document.querySelectorAll(".copy-pill[data-email]").forEach((btn) => {
+      const label = btn.querySelector(".copy-label");
+      const email = btn.dataset.email;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          label.textContent = "¡Correo copiado!";
+          setTimeout(() => {
+            label.textContent = email;
+          }, 1800);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+
+    // Tabs del panel interactivo del Hero
+    const focusData = {
+      medica: {
+        title: "01 // FÍSICA MÉDICA & RADIOPROTECCIÓN",
+        desc: "Interés principal en aplicaciones médicas de la física: radiaciones ionizantes, protección radiológica y seguridad en entornos clínicos y experimentales."
+      },
+      nuclear: {
+        title: "02 // INSTRUMENTACIÓN NUCLEAR",
+        desc: "Enfoque próximo en instrumentación nuclear: principios de detección, electrónica asociada, medición y análisis de radiación ionizante."
+      },
+      biofisica: {
+        title: "03 // BIOFÍSICA & BIOLOGÍA MOLECULAR",
+        desc: "Formación en biología celular, molecular y biofísica, integrando conocimientos en edición genética y fenómenos físicos en sistemas vivos."
+      },
+      materiales: {
+        title: "04 // INGENIERÍA & SÍNTESIS DE MATERIALES",
+        desc: "Formación en síntesis e ingeniería de materiales, conectando estructura, procesamiento y propiedades físicas para soluciones tecnológicas."
+      }
+    };
+
+    const focusTabs = document.querySelectorAll(".focus-tab");
+    const focusTitle = document.getElementById("focusTitle");
+    const focusDesc = document.getElementById("focusDesc");
+
+    focusTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        focusTabs.forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        const info = focusData[tab.dataset.focus];
+        focusTitle.textContent = info.title;
+        focusDesc.textContent = info.desc;
+      });
+    });
+
+    // Filtro de proyectos por área
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // Spotlight sutil siguiendo el cursor en tarjetas
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Animación de aparición al hacer scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Formulario de contacto: abre el cliente de correo con los datos prellenados
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent(`Contacto desde portafolio — ${name}`);
+      const body = encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\n\nMensaje:\n${message}`);
+      window.location.href = `mailto:kevin7florez@gmail.com?cc=kflorezf@unal.edu.co&subject=${subject}&body=${body}`;
+
+      formFeedback.textContent = `Se abrió tu cliente de correo para enviar el mensaje a kevin7florez@gmail.com y kflorezf@unal.edu.co.`;
+      contactForm.reset();
+    });
+
+    // Campo sutil de partículas conectadas en el fondo
+    const canvas = document.getElementById("particleCanvas");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (canvas && !prefersReducedMotion) {
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      const pointer = { x: -999, y: -999 };
+      const count = Math.min(48, Math.floor(width / 30));
+
+      const nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.6 + 1
+      }));
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = root.getAttribute("data-theme") !== "light";
+        const dotColor = isDark ? "rgba(56, 189, 248, 0.45)" : "rgba(2, 132, 199, 0.35)";
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+
+          if (a.x < 0 || a.x > width) a.vx *= -1;
+          if (a.y < 0 || a.y > height) a.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = isDark
+                ? `rgba(129, 140, 248, ${0.14 * (1 - dist / 130)})`
+                : `rgba(79, 70, 229, ${0.12 * (1 - dist / 130)})`;
+              ctx.stroke();
+            }
+          }
+
+          const pdx = a.x - pointer.x;
+          const pdy = a.y - pointer.y;
+          const pdist = Math.hypot(pdx, pdy);
+          if (pdist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = isDark
+              ? `rgba(56, 189, 248, ${0.26 * (1 - pdist / 150)})`
+              : `rgba(2, 132, 199, ${0.2 * (1 - pdist / 150)})`;
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+  </script>
+</body>
+</html>
